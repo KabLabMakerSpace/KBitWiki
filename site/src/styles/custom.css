@@ -1,0 +1,18 @@
+/* System fonts only — no remote font files on the offline hotspot. */
+:root {
+	--sl-font: var(--sl-font-system);
+	--sl-font-mono: var(--sl-font-system-mono);
+}
+
+:root[data-theme='light'] {
+	--sl-color-accent-low: #d7e3c8;
+	--sl-color-accent: #3d6b2f;
+	--sl-color-accent-high: #1f3d16;
+}
+
+:root[data-theme='dark'],
+:root:not([data-theme]) {
+	--sl-color-accent-low: #1f3d16;
+	--sl-color-accent: #8fbf6a;
+	--sl-color-accent-high: #d7e3c8;
+}

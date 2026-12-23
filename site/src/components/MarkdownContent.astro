@@ -1,0 +1,23 @@
+---
+/**
+ * Starlight MarkdownContent override.
+ * Wraps page body copy so Pagefind can apply a recency weight computed from
+ * lastUpdated / date frontmatter at build time.
+ */
+import '@astrojs/starlight/style/markdown.css';
+import { isoDate, recencyWeight, resolvePageDate } from '../utils/recency';
+
+const { lastUpdated, entry } = Astro.locals.starlightRoute;
+const pageDate = resolvePageDate(entry.data, lastUpdated);
+const weight = recencyWeight(pageDate);
+const dateStamp = pageDate ? isoDate(pageDate) : undefined;
+---
+
+<div
+	class="sl-markdown-content"
+	data-pagefind-weight={weight}
+	data-pagefind-sort={dateStamp ? `date:${dateStamp}` : undefined}
+	data-pagefind-meta={dateStamp ? `updated:${dateStamp}` : undefined}
+>
+	<slot />
+</div>

@@ -128,3 +128,9 @@ dist
 .yarn/build-state.yml
 .yarn/install-state.gz
 .pnp.*
+
+# Astro / Starlight
+.astro/
+site/.astro/
+usb-staging/
+site/usb-staging/
