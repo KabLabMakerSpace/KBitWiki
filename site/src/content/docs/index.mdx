@@ -1,0 +1,36 @@
+---
+title: KBitWiki
+description: Offline makerspace wiki served from a Raspberry Pi Zero W hotspot.
+template: splash
+lastUpdated: 2026-12-23
+hero:
+  tagline: A pocket Wi-Fi hotspot that serves this static wiki from a USB thumb drive — no internet required.
+  image:
+    file: ../../assets/kbitwiki-logo.svg
+  actions:
+    - text: Connect to the hotspot
+      link: /guides/connect-to-hotspot/
+      icon: right-arrow
+    - text: Build and copy to USB
+      link: /guides/deploy-to-usb/
+      variant: minimal
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+KBitWiki is an isolated Raspberry Pi Zero W access point. Clients join the **KBitWiki** Wi-Fi network and browse this documentation at `http://192.168.50.10` or `http://kbitwiki.local`. The site is static HTML, CSS, JavaScript, and a Pagefind search index copied onto a FAT32 or NTFS thumb drive.
+
+<CardGrid stagger>
+	<Card title="Add a Markdown page" icon="pencil">
+		Create a file under `site/src/content/docs/`, set `title` and `lastUpdated`, then rebuild.
+	</Card>
+	<Card title="Search prefers newer pages" icon="magnifier">
+		Pagefind indexes every page. Newer `lastUpdated` / `date` values get a higher `data-pagefind-weight`.
+	</Card>
+	<Card title="Works with no internet" icon="laptop">
+		Fonts, icons, scripts, and the search index are bundled locally. Copy `dist/` onto the thumb drive.
+	</Card>
+	<Card title="Hardware notes stay in the repo" icon="setting">
+		Hotspot SSID, addressing, and USB format notes live in the repository README and the Hardware section.
+	</Card>
+</CardGrid>
